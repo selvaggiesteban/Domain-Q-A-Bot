@@ -1,0 +1,29 @@
+model:
+  embedding: "text-embedding-3-small"
+  llm: "gpt-4o-mini"
+  fine_tune_base: "distilbert-base-uncased"
+
+rag:
+  chunk_size: 500
+  chunk_overlap: 50
+  top_k: 5
+  similarity_threshold: 0.7
+
+vector_store:
+  type: "chroma"
+  persist_dir: "./chroma_db"
+  collection: "domain-qa"
+
+evaluation:
+  judge_model: "gpt-4o-mini"
+  metrics: ["faithfulness", "relevance", "hallucination_rate"]
+  num_simulations: 100
+
+fine_tune:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  num_epochs: 3
+  batch_size: 16
+  learning_rate: 2e-4
+  max_length: 512
